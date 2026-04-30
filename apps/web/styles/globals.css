@@ -1544,6 +1544,619 @@ input[type="range"] {
   padding-bottom: 24px;
 }
 
+.state-showcase-hero,
+.state-showcase-shell,
+.state-counter-grid,
+.state-scene-grid,
+.state-charts-grid,
+.state-honor-grid,
+.state-medal-shell,
+.state-scene-head,
+.state-scene-counts,
+.state-chart-bars,
+.state-chart-column,
+.state-chart-labels,
+.state-chart-moods,
+.state-honor-switch,
+.state-scene-row-head,
+.state-honor-panel,
+.state-featured-honor,
+.state-featured-block,
+.state-honor-toggle,
+.state-cta-panel,
+.state-cta-content,
+.state-cta-copy {
+  display: grid;
+  gap: 16px;
+}
+
+.state-showcase-shell {
+  width: min(1020px, calc(100% - 32px));
+}
+
+.state-showcase-hero {
+  grid-template-columns: minmax(0, 1.08fr) minmax(340px, 0.92fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.state-showcase-copy {
+  align-content: start;
+  gap: 22px;
+  padding: 34px;
+}
+
+.state-counter-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.state-counter-card {
+  display: grid;
+  gap: 10px;
+  padding: 22px 24px;
+  border-radius: 28px;
+  border: 1px solid rgba(104, 72, 66, 0.1);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 18px 42px rgba(89, 58, 49, 0.08);
+}
+
+.state-counter-card span {
+  color: var(--muted);
+  font-size: 0.88rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.state-counter-card strong {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1;
+  display: inline-block;
+  min-width: 2ch;
+  text-align: left;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+.state-counter-card-action strong {
+  color: #b84b39;
+}
+
+.state-counter-card-resilience strong {
+  color: #705853;
+}
+
+.state-featured-block {
+  gap: 22px;
+  margin-top: 22px;
+  margin-bottom: 22px;
+}
+
+.state-featured-block .eyebrow {
+  margin-bottom: 0;
+}
+
+.state-featured-honor {
+  padding: 22px 24px;
+  border-radius: 28px;
+  background:
+    linear-gradient(135deg, rgba(255, 241, 233, 0.95), rgba(255, 251, 247, 0.88)),
+    rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(190, 107, 84, 0.16);
+  box-shadow: 0 16px 36px rgba(194, 85, 67, 0.08);
+}
+
+.state-featured-honor h2 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.08;
+}
+
+.state-featured-honor p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.state-medal-card {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  height: 100%;
+  padding: 30px 26px;
+  border-radius: 40px;
+  border: 1px solid rgba(104, 72, 66, 0.1);
+  background:
+    radial-gradient(circle at 20% 18%, rgba(255, 218, 198, 0.6), transparent 24%),
+    radial-gradient(circle at 82% 16%, rgba(180, 206, 219, 0.34), transparent 20%),
+    linear-gradient(180deg, rgba(255, 251, 247, 0.94), rgba(255, 243, 236, 0.9));
+  box-shadow: 0 34px 90px rgba(89, 58, 49, 0.12);
+  min-height: 100%;
+}
+
+.state-medal-shell {
+  position: relative;
+  min-height: 100%;
+  height: 100%;
+  place-items: center;
+  overflow: hidden;
+  padding: 28px 12px 40px;
+}
+
+.state-medal-core {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.state-medal-core .apple-stage {
+  min-height: 280px;
+}
+
+.state-medal-core .apple-aura {
+  width: 250px;
+  height: 250px;
+  opacity: 0.88;
+}
+
+.state-medal-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(186, 122, 102, 0.2);
+}
+
+.state-medal-ring-outer {
+  width: 300px;
+  height: 300px;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.34), transparent 68%),
+    conic-gradient(from 90deg, rgba(230, 145, 117, 0.22), rgba(255, 255, 255, 0), rgba(125, 156, 170, 0.2), rgba(255, 255, 255, 0));
+  animation: medalTurn 22s linear infinite;
+}
+
+.state-medal-ring-middle {
+  width: 252px;
+  height: 252px;
+  border-style: dashed;
+  border-color: rgba(188, 146, 129, 0.26);
+  animation: medalTurnReverse 26s linear infinite;
+}
+
+.state-medal-ring-inner {
+  width: 208px;
+  height: 208px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.24), transparent 70%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.36);
+}
+
+.state-medal-spark {
+  position: absolute;
+  z-index: 2;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.84);
+  animation: medalSparkle 4.8s ease-in-out infinite;
+}
+
+.state-medal-spark-a {
+  top: 88px;
+  left: 64px;
+}
+
+.state-medal-spark-b {
+  top: 132px;
+  right: 70px;
+  animation-delay: 1.2s;
+}
+
+.state-medal-spark-c {
+  bottom: 100px;
+  left: 82px;
+  animation-delay: 2.4s;
+}
+
+.state-honor-panel {
+  padding: 28px;
+  border-radius: 32px;
+  background:
+    linear-gradient(180deg, rgba(255, 250, 246, 0.94), rgba(255, 245, 238, 0.86));
+  border: 1px solid rgba(104, 72, 66, 0.1);
+  box-shadow: var(--shadow);
+}
+
+.state-honor-switch {
+  width: fit-content;
+  grid-auto-flow: column;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(104, 72, 66, 0.08);
+}
+
+.state-honor-toggle {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.state-honor-toggle-active {
+  background: linear-gradient(180deg, #e07a65, #cb5e48);
+  color: white;
+  box-shadow: 0 10px 24px rgba(194, 85, 67, 0.18);
+}
+
+.state-honor-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.state-honor-chip {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding: 22px 18px;
+  border-radius: 24px;
+  overflow: hidden;
+  min-height: 138px;
+  align-content: space-between;
+  border: 1px solid rgba(104, 72, 66, 0.1);
+}
+
+.state-honor-chip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), transparent 58%);
+}
+
+.state-honor-chip span {
+  position: relative;
+  z-index: 1;
+  width: 3ch;
+  min-width: 3ch;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.52);
+  text-align: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+.state-honor-chip strong {
+  position: relative;
+  z-index: 1;
+  font-size: 1.04rem;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.state-honor-chip-action {
+  background: linear-gradient(180deg, rgba(255, 241, 234, 0.94), rgba(255, 249, 244, 0.88));
+}
+
+.state-honor-chip-resilience {
+  background: linear-gradient(180deg, rgba(248, 242, 239, 0.94), rgba(255, 249, 244, 0.88));
+}
+
+.state-scene-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  grid-auto-rows: 1fr;
+}
+
+.state-scene-card {
+  display: grid;
+  gap: 12px;
+  padding: 26px 24px;
+  border-radius: 30px;
+  background: rgba(255, 250, 245, 0.88);
+  border: 1px solid rgba(104, 72, 66, 0.1);
+  box-shadow: var(--shadow);
+  grid-template-rows: auto 1fr;
+  height: 100%;
+}
+
+.state-scene-head {
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  align-content: start;
+  min-height: 0;
+  column-gap: 16px;
+}
+
+.state-scene-head .eyebrow {
+  margin-bottom: 0;
+}
+
+.state-scene-head > div {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.state-scene-head h3 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.16;
+}
+
+.state-scene-rail {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  padding-left: 26px;
+  margin-top: 0;
+  align-content: start;
+  min-height: 100%;
+}
+
+.state-scene-rail::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: linear-gradient(180deg, rgba(219, 116, 95, 0.36), rgba(123, 151, 162, 0.16));
+}
+
+.state-scene-row {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  padding: 16px 18px 16px 20px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.74);
+  border: 1px solid rgba(104, 72, 66, 0.08);
+}
+
+.state-scene-marker {
+  position: absolute;
+  left: -24px;
+  top: 22px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(201, 94, 72, 0.5);
+  background: rgba(255, 248, 242, 1);
+  box-shadow: 0 0 0 5px rgba(255, 239, 232, 0.9);
+}
+
+.state-scene-row-head {
+  grid-template-columns: 9ch 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.state-scene-time {
+  color: var(--text);
+  font-size: 0.84rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+.state-scene-transition {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+.state-scene-row p {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.55;
+}
+
+.state-scene-counts {
+  grid-auto-flow: row;
+  justify-content: start;
+  gap: 10px;
+}
+
+.state-scene-counts span {
+  display: inline-grid;
+  grid-template-columns: 1.3ch auto;
+  align-items: center;
+  column-gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 245, 239, 0.9);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.state-scene-counts strong {
+  color: var(--text);
+  min-width: 1.3ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+.state-charts-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.state-chart-card {
+  display: grid;
+  gap: 18px;
+  padding: 28px 24px;
+  border-radius: 30px;
+  border: 1px solid rgba(104, 72, 66, 0.1);
+  box-shadow: var(--shadow);
+}
+
+.state-chart-card-proud {
+  background: linear-gradient(180deg, rgba(255, 246, 240, 0.94), rgba(255, 251, 246, 0.88));
+}
+
+.state-chart-card-stuck {
+  background: linear-gradient(180deg, rgba(247, 242, 239, 0.94), rgba(255, 251, 246, 0.88));
+}
+
+.state-chart-shell {
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 14px;
+}
+
+.state-chart-axis {
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  align-items: end;
+  justify-items: end;
+  padding: 4px 0 84px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+.state-chart-plot {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: 360px;
+  padding: 8px 0 0 18px;
+  border-left: 1px solid rgba(104, 72, 66, 0.16);
+  border-bottom: 1px solid rgba(104, 72, 66, 0.16);
+}
+
+.state-chart-gridlines {
+  position: absolute;
+  inset: 0 0 84px 18px;
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  pointer-events: none;
+}
+
+.state-chart-gridlines span {
+  border-top: 1px solid rgba(104, 72, 66, 0.08);
+}
+
+.state-chart-bars {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 18px;
+  min-height: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.state-chart-column {
+  gap: 12px;
+  align-items: center;
+  align-content: end;
+  justify-items: center;
+  min-height: 100%;
+}
+
+.state-chart-bar-rail {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  width: 100%;
+  min-height: 220px;
+}
+
+.state-chart-fill {
+  width: min(100%, 42px);
+  min-height: 16px;
+  border-radius: 14px 14px 8px 8px;
+  box-shadow: inset 0 -8px 10px rgba(85, 39, 31, 0.08);
+}
+
+.state-chart-card-proud .state-chart-fill {
+  background: linear-gradient(180deg, #eca268, #c95442);
+}
+
+.state-chart-card-stuck .state-chart-fill {
+  background: linear-gradient(180deg, #8fa7b1, #6f868f);
+}
+
+.state-chart-value {
+  color: var(--text);
+  font-size: 0.98rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+.state-chart-labels {
+  justify-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.state-chart-moods {
+  grid-auto-flow: row;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.state-chart-moods .mood-badge {
+  font-size: 0.74rem;
+}
+
+.state-chart-arrow {
+  color: var(--muted);
+}
+
+.state-cta-panel {
+  gap: 22px;
+}
+
+.state-cta-panel .eyebrow {
+  margin-bottom: 0;
+}
+
+.state-cta-content {
+  grid-template-columns: minmax(0, 1.25fr) auto;
+  align-items: center;
+  gap: 24px 28px;
+}
+
+.state-cta-copy h2 {
+  margin: 0;
+  font-size: clamp(1.55rem, 2.5vw, 2rem);
+  line-height: 1.18;
+  max-width: none;
+}
+
+.state-cta-copy p {
+  max-width: none;
+  margin: 0;
+}
+
+.state-cta-actions {
+  align-self: center;
+  justify-self: stretch;
+  justify-content: center;
+}
+
+.state-cta-actions .primary-link-button {
+  min-width: 280px;
+}
+
 @keyframes floaty {
   0%,
   100% {
@@ -1588,6 +2201,36 @@ input[type="range"] {
   }
 }
 
+@keyframes medalTurn {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes medalTurnReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes medalSparkle {
+  0%,
+  100% {
+    transform: scale(0.72) translateY(0);
+    opacity: 0.36;
+  }
+  50% {
+    transform: scale(1.06) translateY(-8px);
+    opacity: 0.98;
+  }
+}
+
 @media (max-width: 960px) {
   .hero,
   .grid-two,
@@ -1601,6 +2244,11 @@ input[type="range"] {
   .scenario-preview-grid,
   .preview-panel-grid,
   .atlas-grid,
+  .state-showcase-hero,
+  .state-counter-grid,
+  .state-honor-grid,
+  .state-scene-grid,
+  .state-charts-grid,
   .experience-layout,
   .experience-focus-grid,
   .me-grid,
@@ -1671,6 +2319,21 @@ input[type="range"] {
 
   .action-panel-top {
     grid-template-columns: 1fr;
+  }
+
+  .state-honor-switch,
+  .state-scene-counts,
+  .state-chart-moods {
+    grid-auto-flow: row;
+  }
+
+  .state-chart-shell {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+
+  .state-cta-content {
+    grid-template-columns: minmax(0, 1.1fr) auto;
+    align-items: end;
   }
 }
 
@@ -1778,5 +2441,94 @@ input[type="range"] {
   .insight-hero-card,
   .case-shift-card {
     padding: 18px;
+  }
+
+  .state-showcase-copy,
+  .state-medal-card,
+  .state-honor-panel,
+  .state-scene-card,
+  .state-chart-card {
+    padding: 22px;
+    border-radius: 24px;
+  }
+
+  .state-medal-shell {
+    min-height: 340px;
+    height: auto;
+  }
+
+  .state-medal-ring-outer {
+    width: 280px;
+    height: 280px;
+  }
+
+  .state-medal-ring-middle {
+    width: 236px;
+    height: 236px;
+  }
+
+  .state-medal-ring-inner {
+    width: 188px;
+    height: 188px;
+  }
+
+  .state-medal-core .apple-stage {
+    min-height: 250px;
+  }
+
+  .state-medal-core .apple-aura {
+    width: 220px;
+    height: 220px;
+  }
+
+  .state-chart-shell {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .state-chart-axis {
+    padding-bottom: 70px;
+    font-size: 0.8rem;
+  }
+
+  .state-chart-plot {
+    min-height: 300px;
+    padding-left: 12px;
+  }
+
+  .state-chart-gridlines {
+    inset: 0 0 70px 12px;
+  }
+
+  .state-chart-bars {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    min-height: 100%;
+  }
+
+  .state-chart-bar-rail {
+    min-height: 180px;
+  }
+
+  .state-chart-fill {
+    width: min(100%, 28px);
+  }
+
+  .state-scene-row-head {
+    grid-template-columns: 1fr;
+  }
+
+  .state-cta-content {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .state-cta-actions {
+    justify-self: center;
+  }
+
+  .state-cta-actions .primary-link-button {
+    min-width: 0;
+    width: 100%;
   }
 }

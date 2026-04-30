@@ -458,3 +458,10 @@
  GET /me 200 in 86ms
  GET /experience 200 in 45ms
  GET / 200 in 37ms
+ ✓ Compiled in 586ms (644 modules)
+ ✓ Compiled in 153ms (399 modules)
+ GET / 200 in 186ms
+ GET / 200 in 187ms
+ ✓ Compiled in 456ms (644 modules)
+ ✓ Compiled in 369ms (644 modules)
+[?25h

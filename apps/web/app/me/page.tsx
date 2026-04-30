@@ -1,230 +1,466 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
-import type { CompanionMoodState, HistoryOverview } from "@emotion-friend/shared-types";
+import { useState } from "react";
+import type { CompanionMoodState } from "@emotion-friend/shared-types";
 import { MoodBadge } from "@/components/emotion/mood-badge";
-import { ensureVisitorId } from "@/features/visitor/visitor-store";
-import { getHistory } from "@/lib/api/client";
+import { AppleCompanion } from "@/features/companion-avatar/apple-companion";
 
-type InsightLens = "recent" | "resistance" | "trend";
+type HonorFamily = "action" | "resilience";
 
-export default function MePage() {
-  const [history, setHistory] = useState<HistoryOverview | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [lens, setLens] = useState<InsightLens>("recent");
+interface HonorTier {
+  title: string;
+  threshold: number;
+}
 
-  useEffect(() => {
-    const anonymousId = ensureVisitorId();
-    getHistory(anonymousId)
-      .then(setHistory)
-      .finally(() => setLoading(false));
-  }, []);
+interface WeeklyRecord {
+  time: string;
+  from: CompanionMoodState;
+  to: CompanionMoodState;
+  didIt: number;
+  stillHard: number;
+  note: string;
+}
 
-  const latest = history?.recent[0] ?? null;
+interface SceneBoard {
+  scene: string;
+  mood: CompanionMoodState;
+  records: WeeklyRecord[];
+}
 
-  const warmerCount = useMemo(
-    () => history?.recent.filter((item) => item.endMood === "warming" || item.endMood === "proud").length ?? 0,
-    [history]
+interface ChartDatum {
+  transition: string;
+  value: number;
+  from: CompanionMoodState;
+  to: CompanionMoodState;
+}
+
+const showcaseTotals = {
+  didIt: 48,
+  stillHard: 19,
+  featuredHonor: "Quiet Finisher",
+  featuredSubtitle: "You do not rush the doorway. You keep returning until the motion becomes real."
+};
+
+const honorTiers: Record<HonorFamily, HonorTier[]> = {
+  action: [
+    { title: "First Return", threshold: 1 },
+    { title: "Doorway Warmer", threshold: 12 },
+    { title: "Steady Restarter", threshold: 28 },
+    { title: "Quiet Finisher", threshold: 45 }
+  ],
+  resilience: [
+    { title: "Still Here", threshold: 1 },
+    { title: "Heavy-Door Holder", threshold: 6 },
+    { title: "Slow Return Keeper", threshold: 12 },
+    { title: "Unmoved by Friction", threshold: 18 }
+  ]
+};
+
+const sceneBoards: SceneBoard[] = [
+  {
+    scene: "Study",
+    mood: "proud",
+    records: [
+      {
+        time: "Mon 08:40",
+        from: "stuck",
+        to: "warming",
+        didIt: 3,
+        stillHard: 1,
+        note: "A heavy chapter softened after the first honest line."
+      },
+      {
+        time: "Tue 21:10",
+        from: "low",
+        to: "calm",
+        didIt: 2,
+        stillHard: 1,
+        note: "The material stayed light enough to touch again at night."
+      },
+      {
+        time: "Thu 14:30",
+        from: "calm",
+        to: "proud",
+        didIt: 4,
+        stillHard: 0,
+        note: "One clear question carried the whole session forward."
+      },
+      {
+        time: "Sat 19:50",
+        from: "warming",
+        to: "proud",
+        didIt: 5,
+        stillHard: 1,
+        note: "The return stayed warm long enough to become real progress."
+      }
+    ]
+  },
+  {
+    scene: "Work",
+    mood: "warming",
+    records: [
+      {
+        time: "Mon 10:15",
+        from: "stuck",
+        to: "low",
+        didIt: 1,
+        stillHard: 3,
+        note: "The task stayed heavy, but the avoidance layer broke slightly."
+      },
+      {
+        time: "Wed 16:20",
+        from: "low",
+        to: "warming",
+        didIt: 3,
+        stillHard: 2,
+        note: "A smaller entry point gave the draft somewhere to begin."
+      },
+      {
+        time: "Fri 09:05",
+        from: "calm",
+        to: "proud",
+        didIt: 4,
+        stillHard: 0,
+        note: "The next move was obvious enough to keep the morning clean."
+      },
+      {
+        time: "Sun 11:40",
+        from: "warming",
+        to: "proud",
+        didIt: 3,
+        stillHard: 1,
+        note: "The session held its shape without needing extra pressure."
+      }
+    ]
+  },
+  {
+    scene: "Life",
+    mood: "calm",
+    records: [
+      {
+        time: "Tue 07:30",
+        from: "low",
+        to: "calm",
+        didIt: 2,
+        stillHard: 1,
+        note: "A quiet reset made the morning feel holdable again."
+      },
+      {
+        time: "Thu 18:10",
+        from: "stuck",
+        to: "warming",
+        didIt: 2,
+        stillHard: 2,
+        note: "The first touch-point arrived later, but it arrived gently."
+      },
+      {
+        time: "Sat 09:20",
+        from: "calm",
+        to: "warming",
+        didIt: 3,
+        stillHard: 1,
+        note: "A small act of setup turned hesitation into motion."
+      },
+      {
+        time: "Sun 20:40",
+        from: "warming",
+        to: "proud",
+        didIt: 4,
+        stillHard: 0,
+        note: "The evening held enough steadiness to close the loop warmly."
+      }
+    ]
+  },
+  {
+    scene: "Other",
+    mood: "stuck",
+    records: [
+      {
+        time: "Mon 23:05",
+        from: "calm",
+        to: "stuck",
+        didIt: 0,
+        stillHard: 3,
+        note: "The doorway suddenly thickened once the task came into focus."
+      },
+      {
+        time: "Wed 12:55",
+        from: "stuck",
+        to: "calm",
+        didIt: 2,
+        stillHard: 2,
+        note: "Naming the blur gave the moment a cleaner outer edge."
+      },
+      {
+        time: "Fri 20:25",
+        from: "low",
+        to: "warming",
+        didIt: 3,
+        stillHard: 1,
+        note: "The return stayed modest, but it stopped feeling impossible."
+      },
+      {
+        time: "Sun 15:35",
+        from: "warming",
+        to: "proud",
+        didIt: 2,
+        stillHard: 0,
+        note: "A quiet finish proved the scene could still be carried through."
+      }
+    ]
+  }
+];
+
+const proudPaths: ChartDatum[] = [
+  { transition: "Calm -> Proud", value: 12, from: "calm", to: "proud" },
+  { transition: "Warming -> Proud", value: 15, from: "warming", to: "proud" },
+  { transition: "Low -> Proud", value: 8, from: "low", to: "proud" },
+  { transition: "Stuck -> Proud", value: 5, from: "stuck", to: "proud" }
+];
+
+const stuckPaths: ChartDatum[] = [
+  { transition: "Calm -> Stuck", value: 6, from: "calm", to: "stuck" },
+  { transition: "Warming -> Stuck", value: 4, from: "warming", to: "stuck" },
+  { transition: "Low -> Stuck", value: 11, from: "low", to: "stuck" },
+  { transition: "Stuck -> Stuck", value: 9, from: "stuck", to: "stuck" }
+];
+
+function CounterCard({
+  label,
+  value,
+  tone
+}: {
+  label: string;
+  value: number;
+  tone: "action" | "resilience";
+}) {
+  return (
+    <article className={`state-counter-card state-counter-card-${tone}`}>
+      <span>{label}</span>
+      <strong>{value}</strong>
+    </article>
   );
+}
 
-  const dominantMood = useMemo(() => {
-    if (!history) {
-      return null;
-    }
-
-    return (Object.entries(history.moodCounts) as [CompanionMoodState, number][])
-      .sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
-  }, [history]);
-
-  const suggestedSupport = useMemo(() => {
-    const topResistance = history?.commonResistance[0];
-    if (!topResistance) {
-      return "After your first few sessions, this space will start shaping a support style that fits you better.";
-    }
-
-    if (topResistance.toLowerCase().includes("energy")) {
-      return "Your recent pattern needs softer restarts, not an immediate demand for high output.";
-    }
-
-    if (topResistance.toLowerCase().includes("anx") || topResistance.toLowerCase().includes("fear")) {
-      return "You respond better when the product lets you touch only the outer edge of the task first.";
-    }
-
-    return "Right now you mostly need a lighter doorway, not a more complete plan.";
-  }, [history]);
-
-  const insightPanels: Record<InsightLens, { title: string; body: string }> = {
-    recent: {
-      title: "Recent return traces",
-      body: latest
-        ? `Your last session moved from ${latest.startMood} to ${latest.endMood}. EmotiGo stores the shape of that return, not just the fact that you finished something.`
-        : "This area starts forming after the first completed check-in."
-    },
-    resistance: {
-      title: "Repeated friction is not a label. It is a clue.",
-      body: history?.commonResistance.length
-        ? "Patterns here tell the product how to meet you faster next time."
-        : "As more sessions gather, repeated friction patterns will start becoming visible here."
-    },
-    trend: {
-      title: "Warm return matters more than output volume",
-      body:
-        warmerCount > 0
-          ? `In ${warmerCount} recent sessions, the loop carried you back into warming or proud. That means a return rhythm is beginning to form.`
-          : "Once a few sessions exist, this panel will start showing how your return rhythm evolves."
-    }
-  };
+function ChartCard({
+  eyebrow,
+  data,
+  accent
+}: {
+  eyebrow: string;
+  data: ChartDatum[];
+  accent: "proud" | "stuck";
+}) {
+  const maxValue = Math.max(...data.map((item) => item.value));
+  const scaleMax = Math.max(15, Math.ceil(maxValue / 5) * 5);
+  const ticks = Array.from({ length: scaleMax / 5 + 1 }, (_, index) => scaleMax - index * 5);
 
   return (
-    <main className="shell">
-      <section className="me-hero-grid">
-        <div className="section-copy">
-          <span className="eyebrow">My state</span>
-          <h1>This is not a record page. It is the state center where the product starts remembering you.</h1>
-          <p className="muted">
-            EmotiGo does not only remember what you did. It remembers how you returned from low or stuck into something you could keep moving with.
-          </p>
+    <article className={`state-chart-card state-chart-card-${accent}`}>
+      <span className="eyebrow">{eyebrow}</span>
+      <div className="state-chart-shell" aria-label={eyebrow}>
+        <div className="state-chart-axis-shell">
+          <div className="state-chart-axis" aria-hidden="true">
+            {ticks.map((tick) => (
+              <span key={tick}>{tick}</span>
+            ))}
+          </div>
+          <span className="state-chart-source-label">Initial</span>
         </div>
+        <div className="state-chart-main">
+          <div className="state-chart-plot">
+            <div className="state-chart-gridlines" aria-hidden="true">
+              {ticks.map((tick) => (
+                <span key={tick} />
+              ))}
+            </div>
+            <div className="state-chart-bars">
+              {data.map((item) => (
+                <div className="state-chart-column" key={item.transition}>
+                  <div className="state-chart-bar-stack">
+                    <span className="state-chart-value">{item.value}</span>
+                    <div className="state-chart-bar-rail">
+                      <div
+                        className="state-chart-fill"
+                        style={{ height: `${(item.value / scaleMax) * 100}%` }}
+                      />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="state-chart-sources">
+            {data.map((item) => (
+              <MoodBadge key={`${item.transition}-from`} mood={item.from} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
 
-        <article className="status-summary-card">
-          <span className="eyebrow">Latest state</span>
-          {loading ? <p>Reading your latest return trace...</p> : null}
-          {!loading && latest ? (
-            <>
-              <MoodBadge mood={latest.endMood} />
-              <h3>{latest.reflectionLine}</h3>
-              <p className="muted">
-                Latest shift: {latest.startMood} to {latest.endMood}
-              </p>
-            </>
-          ) : null}
-          {!loading && !latest ? (
-            <>
-              <h3>No trace yet</h3>
-              <p className="muted">Your first full check-in will start shaping this state center.</p>
-            </>
-          ) : null}
-          <Link href="/experience" className="primary-link-button">
-            Run another check-in
-          </Link>
+export default function MePage() {
+  const [honorFamily, setHonorFamily] = useState<HonorFamily>("action");
+
+  return (
+    <main className="shell state-showcase-shell">
+      <section className="state-showcase-hero">
+        <article className="panel soft-panel state-showcase-copy">
+          <span className="eyebrow">My memory</span>
+
+          <div className="state-counter-grid">
+            <CounterCard label="I did it" value={showcaseTotals.didIt} tone="action" />
+            <CounterCard label="It is still hard" value={showcaseTotals.stillHard} tone="resilience" />
+          </div>
+
+          <div className="state-featured-block">
+            <span className="eyebrow">My honor</span>
+            <article className="state-featured-honor">
+              <h2>{showcaseTotals.featuredHonor}</h2>
+              <p>{showcaseTotals.featuredSubtitle}</p>
+            </article>
+          </div>
+        </article>
+
+        <article className="state-medal-card">
+          <div className="state-medal-shell">
+            <div className="state-medal-ring state-medal-ring-outer" />
+            <div className="state-medal-ring state-medal-ring-middle" />
+            <div className="state-medal-ring state-medal-ring-inner" />
+            <div className="state-medal-spark state-medal-spark-a" />
+            <div className="state-medal-spark state-medal-spark-b" />
+            <div className="state-medal-spark state-medal-spark-c" />
+            <div className="state-medal-core">
+              <AppleCompanion mood="proud" companionState="celebration" label="My medal" />
+            </div>
+          </div>
         </article>
       </section>
 
-      <section className="me-center-grid">
-        <article className="panel">
-          <div className="section-copy">
-            <span className="eyebrow">Insight lens</span>
-            <h2>Switch the lens and see what the product has started to recognize</h2>
-          </div>
-          <div className="state-pill-row">
+      <section className="showcase-section compact-showcase">
+        <div className="section-copy">
+          <span className="eyebrow">Honor board</span>
+          <h2>Recognition is split between movement and persistence.</h2>
+        </div>
+
+        <article className="state-honor-panel">
+          <div className="state-honor-switch" role="tablist" aria-label="Honor families">
             <button
               type="button"
-              className={lens === "recent" ? "pill active-pill" : "pill"}
-              onClick={() => setLens("recent")}
+              role="tab"
+              aria-selected={honorFamily === "action"}
+              className={honorFamily === "action" ? "state-honor-toggle state-honor-toggle-active" : "state-honor-toggle"}
+              onClick={() => setHonorFamily("action")}
             >
-              Recent
+              Action Honors
             </button>
             <button
               type="button"
-              className={lens === "resistance" ? "pill active-pill" : "pill"}
-              onClick={() => setLens("resistance")}
+              role="tab"
+              aria-selected={honorFamily === "resilience"}
+              className={honorFamily === "resilience" ? "state-honor-toggle state-honor-toggle-active" : "state-honor-toggle"}
+              onClick={() => setHonorFamily("resilience")}
             >
-              Friction
-            </button>
-            <button
-              type="button"
-              className={lens === "trend" ? "pill active-pill" : "pill"}
-              onClick={() => setLens("trend")}
-            >
-              Trend
+              Resilience Honors
             </button>
           </div>
 
-          <article className="insight-hero-card">
-            <h3>{insightPanels[lens].title}</h3>
-            <p>{insightPanels[lens].body}</p>
-          </article>
+          <div className="state-honor-grid">
+            {honorTiers[honorFamily].map((honor) => (
+              <article className={`state-honor-chip state-honor-chip-${honorFamily}`} key={honor.title}>
+                <span>{honor.threshold}+</span>
+                <strong>{honor.title}</strong>
+              </article>
+            ))}
+          </div>
+        </article>
+      </section>
 
-          {lens === "recent" ? (
-            <div className="stack">
-              {loading ? <p className="muted">Loading recent sessions...</p> : null}
-              {!loading && history?.recent.length === 0 ? (
-                <p className="muted">There is no session history yet. Start with one honest check-in.</p>
-              ) : null}
-              {!loading &&
-                history?.recent.map((item) => (
-                  <article className="history-item" key={item.sessionId}>
-                    <div className="history-item-header">
-                      <MoodBadge mood={item.endMood} />
-                      <span className="muted">
-                        {item.startMood} to {item.endMood}
+      <section className="showcase-section compact-showcase">
+        <div className="section-copy">
+          <span className="eyebrow">Weekly memory board</span>
+          <h2>Four scenes. Four traces each. A week of small emotional shifts.</h2>
+        </div>
+
+        <div className="state-scene-grid">
+          {sceneBoards.map((board) => (
+            <article className="state-scene-card" key={board.scene}>
+              <div className="state-scene-head">
+                <div>
+                  <span className="eyebrow">{board.scene}</span>
+                  <h3>{board.scene} return traces</h3>
+                </div>
+                <MoodBadge mood={board.mood} />
+              </div>
+
+              <div className="state-scene-rail" role="list" aria-label={`${board.scene} weekly records`}>
+                {board.records.map((record) => (
+                  <article className="state-scene-row" key={`${board.scene}-${record.time}`} role="listitem">
+                    <div className="state-scene-marker" aria-hidden="true" />
+                    <div className="state-scene-row-head">
+                      <span className="state-scene-time">{record.time}</span>
+                      <span className="state-scene-transition">
+                        {record.from} -&gt; {record.to}
                       </span>
                     </div>
-                    <p>{item.reflectionLine}</p>
-                    <small>{item.completedMicroSteps[0] ?? "This time, naming the friction honestly was the first real move."}</small>
+                    <p>{record.note}</p>
+                    <div className="state-scene-counts">
+                      <span>
+                        <strong>{record.didIt}</strong> I did it
+                      </span>
+                      <span>
+                        <strong>{record.stillHard}</strong> It is still hard
+                      </span>
+                    </div>
                   </article>
-                ))}
-            </div>
-          ) : null}
-
-          {lens === "resistance" ? (
-            <div className="stack">
-              {history?.commonResistance.length ? (
-                history.commonResistance.map((reason) => (
-                  <article className="history-item" key={reason}>
-                    <strong>Repeated friction</strong>
-                    <p>{reason}</p>
-                  </article>
-                ))
-              ) : (
-                <p className="muted">Once a few more sessions exist, repeated friction patterns will appear here.</p>
-              )}
-            </div>
-          ) : null}
-
-          {lens === "trend" ? (
-            <div className="stack">
-              <div className="mood-grid">
-                {Object.entries(history?.moodCounts ?? {}).map(([mood, count]) => (
-                  <div className="mood-count-card" key={mood}>
-                    <MoodBadge mood={mood as CompanionMoodState} />
-                    <strong>{count}</strong>
-                  </div>
                 ))}
               </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="showcase-section compact-showcase">
+        <div className="section-copy">
+          <span className="eyebrow">Long-term paths</span>
+          <h2>One chart keeps the upward routes visible. The other protects the hard returns from disappearing.</h2>
+        </div>
+
+        <div className="state-charts-grid">
+          <ChartCard
+            eyebrow="Paths toward proud"
+            data={proudPaths}
+            accent="proud"
+          />
+          <ChartCard
+            eyebrow="Paths toward stuck"
+            data={stuckPaths}
+            accent="stuck"
+          />
+        </div>
+      </section>
+
+      <section className="showcase-section compact-showcase">
+        <article className="panel soft-panel state-cta-panel">
+          <span className="eyebrow">Next step</span>
+          <div className="state-cta-content">
+            <div className="state-cta-copy">
+              <h2>The board is only a memory surface. The loop itself still lives in Experience.</h2>
               <p className="muted">
-                {dominantMood
-                  ? `The most common resting state right now is ${dominantMood}. This is not a label. It is a faster clue for how the next doorway should feel.`
-                  : "As more sessions gather, this area will stabilize into a clearer trend picture."}
+                When you want to feel the doorway in real time again, step back into the loop and let Apple meet the
+                next line as it actually arrives.
               </p>
             </div>
-          ) : null}
-        </article>
-
-        <div className="stack">
-          <article className="panel soft-panel">
-            <span className="eyebrow">Suggested support</span>
-            <h2>How the next check-in should probably meet you</h2>
-            <p>{suggestedSupport}</p>
-          </article>
-
-          <article className="panel">
-            <span className="eyebrow">Where to go next</span>
-            <h2>Carry this recognition back into the loop</h2>
-            <p>
-              You can go straight into another check-in, or look through the mechanism and use-case pages to compare what feels most like your current doorway.
-            </p>
-            <div className="hero-links">
+            <div className="hero-links state-cta-actions">
               <Link href="/experience" className="primary-link-button">
-                Continue the loop
-              </Link>
-              <Link href="/use-cases" className="ghost-link">
-                Browse use cases
+                Continue into experience
               </Link>
             </div>
-          </article>
-        </div>
+          </div>
+        </article>
       </section>
     </main>
   );

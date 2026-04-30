@@ -44,7 +44,7 @@ export function UseCaseSwitcher() {
         <div className="use-case-copy">
           <span className="eyebrow">Case file</span>
           <h2>{active.title}</h2>
-          <p className="quote-line">“{active.userLine}”</p>
+          <p className="quote-line">"{active.userLine}"</p>
           <div className="case-detail-grid">
             <div>
               <strong>What it looks like on the surface</strong>

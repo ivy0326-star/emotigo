@@ -83,7 +83,7 @@ export function FlowPreview() {
           </div>
           <article className="spotlight-copy-card">
             <h3>{activeMoodStory.title}</h3>
-            <p className="quote-line">“{activeMoodStory.userLine}”</p>
+            <p className="quote-line">"{activeMoodStory.userLine}"</p>
             <p>{activeMoodStory.systemRead}</p>
             <p className="muted">{activeMoodStory.validation}</p>
             <div className="flow-cta-row">

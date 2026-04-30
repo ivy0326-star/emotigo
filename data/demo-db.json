@@ -1,0 +1,309 @@
+{
+  "visitors": [
+    {
+      "anonymousId": "bbb48d99-3c69-4ca4-867c-21168a7a914e",
+      "createdAt": "2026-04-28T16:17:49.535Z",
+      "lastSeenAt": "2026-04-28T17:10:31.349Z"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "0ce2cea0-4025-4729-ade1-6b32523252fd",
+      "anonymousId": "bbb48d99-3c69-4ca4-867c-21168a7a914e",
+      "contextTag": "study",
+      "initialMessage": "我知道要做，但就是不想开始",
+      "frictionLevel": 4,
+      "startMoodState": "stuck",
+      "currentMoodState": "stuck",
+      "status": "active",
+      "createdAt": "2026-04-28T16:17:49.537Z",
+      "updatedAt": "2026-04-28T16:19:01.513Z"
+    },
+    {
+      "id": "8c2cb9da-b920-4471-acca-8af8a2c57233",
+      "anonymousId": "bbb48d99-3c69-4ca4-867c-21168a7a914e",
+      "contextTag": "life",
+      "initialMessage": "学了很久 ，越学越觉得自己没懂",
+      "frictionLevel": 3,
+      "startMoodState": "calm",
+      "currentMoodState": "proud",
+      "status": "settled",
+      "createdAt": "2026-04-28T16:20:19.141Z",
+      "updatedAt": "2026-04-28T16:21:45.967Z"
+    },
+    {
+      "id": "a865ba91-6352-4936-81c3-2e2590033d8f",
+      "anonymousId": "bbb48d99-3c69-4ca4-867c-21168a7a914e",
+      "contextTag": "study",
+      "initialMessage": "我知道我要做，但就是不想开始",
+      "frictionLevel": 4,
+      "startMoodState": "stuck",
+      "currentMoodState": "proud",
+      "status": "settled",
+      "createdAt": "2026-04-28T17:09:30.002Z",
+      "updatedAt": "2026-04-28T17:10:25.967Z"
+    }
+  ],
+  "steps": [
+    {
+      "id": "abd487b4-dfda-47ba-8e4d-4731c94a2ec0",
+      "sessionId": "0ce2cea0-4025-4729-ade1-6b32523252fd",
+      "stepType": "checkin",
+      "assistantState": "stuck",
+      "resistanceReason": "这更像启动阻力：你知道任务存在，但入口太重，所以身体先把你停住了。",
+      "validationMessage": "卡住不代表你不行，只代表起点对现在的你来说还有点大。",
+      "microAction": "只打开资料页，写下一句你今天最想搞懂的问题。",
+      "createdAt": "2026-04-28T16:17:49.537Z"
+    },
+    {
+      "id": "7f9630fe-6e4a-4eb9-905e-2908dfc1733a",
+      "sessionId": "0ce2cea0-4025-4729-ade1-6b32523252fd",
+      "stepType": "still_hard",
+      "assistantState": "low",
+      "resistanceReason": "现在还难，说明这一步对当前状态来说依然偏重，不代表你失败了。",
+      "validationMessage": "我们再把门槛放低一点，先保护启动感，不和自己硬碰硬。",
+      "microAction": "先只打开资料，不要求阅读，只让页面出现在眼前。",
+      "createdAt": "2026-04-28T16:18:32.294Z"
+    },
+    {
+      "id": "ef081212-3efa-4549-896d-48e41d3fbc06",
+      "sessionId": "0ce2cea0-4025-4729-ade1-6b32523252fd",
+      "stepType": "still_hard",
+      "assistantState": "low",
+      "resistanceReason": "现在还难，说明这一步对当前状态来说依然偏重，不代表你失败了。",
+      "validationMessage": "我们再把门槛放低一点，先保护启动感，不和自己硬碰硬。",
+      "microAction": "如果还是卡住，就先只做这一步：先只打开资料，不要求阅读，只让页面出现在眼前。",
+      "createdAt": "2026-04-28T16:18:42.042Z"
+    },
+    {
+      "id": "696dbeee-8a75-4013-88d8-9f76e0a9f96e",
+      "sessionId": "0ce2cea0-4025-4729-ade1-6b32523252fd",
+      "stepType": "still_hard",
+      "assistantState": "low",
+      "resistanceReason": "现在还难，说明这一步对当前状态来说依然偏重，不代表你失败了。",
+      "validationMessage": "我们再把门槛放低一点，先保护启动感，不和自己硬碰硬。",
+      "microAction": "先只打开资料，不要求阅读，只让页面出现在眼前。",
+      "createdAt": "2026-04-28T16:18:50.506Z"
+    },
+    {
+      "id": "6e45c7bb-7502-4c7d-9cb0-3ee0cbef4334",
+      "sessionId": "0ce2cea0-4025-4729-ade1-6b32523252fd",
+      "stepType": "still_hard",
+      "assistantState": "low",
+      "resistanceReason": "现在还难，说明这一步对当前状态来说依然偏重，不代表你失败了。",
+      "validationMessage": "我们再把门槛放低一点，先保护启动感，不和自己硬碰硬。",
+      "microAction": "如果还是卡住，就先只做这一步：先只打开资料，不要求阅读，只让页面出现在眼前。",
+      "createdAt": "2026-04-28T16:18:54.625Z"
+    },
+    {
+      "id": "130f8067-6dab-471e-b0a7-cbc7249c7503",
+      "sessionId": "0ce2cea0-4025-4729-ade1-6b32523252fd",
+      "stepType": "still_hard",
+      "assistantState": "low",
+      "resistanceReason": "现在还难，说明这一步对当前状态来说依然偏重，不代表你失败了。",
+      "validationMessage": "我们再把门槛放低一点，先保护启动感，不和自己硬碰硬。",
+      "microAction": "先只打开资料，不要求阅读，只让页面出现在眼前。",
+      "createdAt": "2026-04-28T16:18:57.098Z"
+    },
+    {
+      "id": "0f91c62f-17a5-4207-bafc-38fc7cb1b25e",
+      "sessionId": "0ce2cea0-4025-4729-ade1-6b32523252fd",
+      "stepType": "did_it",
+      "assistantState": "stuck",
+      "resistanceReason": "一旦真的动起来，阻力通常会立刻缩小一点，这就是你刚刚做到的事。",
+      "validationMessage": "很好，不需要冲太快，只要顺着这股势能再迈一小步。",
+      "microAction": "把刚才那句问题补成三句话，再写下你暂时不懂的点。",
+      "createdAt": "2026-04-28T16:19:01.513Z"
+    },
+    {
+      "id": "0310f01b-c278-4b03-aa0f-b2b80b9e6b05",
+      "sessionId": "8c2cb9da-b920-4471-acca-8af8a2c57233",
+      "stepType": "checkin",
+      "assistantState": "calm",
+      "resistanceReason": "你不是不知道做什么，而是大脑在保护你不去碰一个暂时有压力的入口。",
+      "validationMessage": "先不用逼自己一下子进入状态，先让这件事变得更轻一点。",
+      "microAction": "只做 2 分钟准备动作，让身体先进入这件事。",
+      "createdAt": "2026-04-28T16:20:19.141Z"
+    },
+    {
+      "id": "6ba5bbd6-f703-4ef0-91bc-a82b2bc8773a",
+      "sessionId": "8c2cb9da-b920-4471-acca-8af8a2c57233",
+      "stepType": "still_hard",
+      "assistantState": "calm",
+      "resistanceReason": "现在还难，说明这一步对当前状态来说依然偏重，不代表你失败了。",
+      "validationMessage": "我们再把门槛放低一点，先保护启动感，不和自己硬碰硬。",
+      "microAction": "先把和这件事有关的一个物品拿到手边。",
+      "createdAt": "2026-04-28T16:21:00.691Z"
+    },
+    {
+      "id": "19c18571-341c-48ea-b6d5-47cbdf881cf7",
+      "sessionId": "8c2cb9da-b920-4471-acca-8af8a2c57233",
+      "stepType": "still_hard",
+      "assistantState": "calm",
+      "resistanceReason": "现在还难，说明这一步对当前状态来说依然偏重，不代表你失败了。",
+      "validationMessage": "我们再把门槛放低一点，先保护启动感，不和自己硬碰硬。",
+      "microAction": "如果还是卡住，就先只做这一步：先把和这件事有关的一个物品拿到手边。",
+      "createdAt": "2026-04-28T16:21:06.873Z"
+    },
+    {
+      "id": "0fa5f7e3-fd62-472d-bff7-dd98c099c983",
+      "sessionId": "8c2cb9da-b920-4471-acca-8af8a2c57233",
+      "stepType": "still_hard",
+      "assistantState": "calm",
+      "resistanceReason": "现在还难，说明这一步对当前状态来说依然偏重，不代表你失败了。",
+      "validationMessage": "我们再把门槛放低一点，先保护启动感，不和自己硬碰硬。",
+      "microAction": "先把和这件事有关的一个物品拿到手边。",
+      "createdAt": "2026-04-28T16:21:17.893Z"
+    },
+    {
+      "id": "4f9b4a41-165d-40c3-b8b0-9b3d2836bb10",
+      "sessionId": "8c2cb9da-b920-4471-acca-8af8a2c57233",
+      "stepType": "did_it",
+      "assistantState": "warming",
+      "resistanceReason": "一旦真的动起来，阻力通常会立刻缩小一点，这就是你刚刚做到的事。",
+      "validationMessage": "很好，不需要冲太快，只要顺着这股势能再迈一小步。",
+      "microAction": "把刚才的准备动作延长 3 分钟，只专注身体进入节奏。",
+      "createdAt": "2026-04-28T16:21:20.495Z"
+    },
+    {
+      "id": "87fbf7d0-626e-4573-b180-66e2ce5c8e64",
+      "sessionId": "8c2cb9da-b920-4471-acca-8af8a2c57233",
+      "stepType": "did_it",
+      "assistantState": "proud",
+      "resistanceReason": "一旦真的动起来，阻力通常会立刻缩小一点，这就是你刚刚做到的事。",
+      "validationMessage": "很好，不需要冲太快，只要顺着这股势能再迈一小步。",
+      "microAction": "只完成这件事最外层的收纳或整理步骤。",
+      "createdAt": "2026-04-28T16:21:26.304Z"
+    },
+    {
+      "id": "10993851-ad1e-4b82-8014-4a90283b0044",
+      "sessionId": "8c2cb9da-b920-4471-acca-8af8a2c57233",
+      "stepType": "did_it",
+      "assistantState": "proud",
+      "resistanceReason": "一旦真的动起来，阻力通常会立刻缩小一点，这就是你刚刚做到的事。",
+      "validationMessage": "很好，不需要冲太快，只要顺着这股势能再迈一小步。",
+      "microAction": "把刚才的准备动作延长 3 分钟，只专注身体进入节奏。",
+      "createdAt": "2026-04-28T16:21:29.555Z"
+    },
+    {
+      "id": "35b1a136-8e12-4899-855b-9f8e6181665d",
+      "sessionId": "8c2cb9da-b920-4471-acca-8af8a2c57233",
+      "stepType": "did_it",
+      "assistantState": "proud",
+      "resistanceReason": "一旦真的动起来，阻力通常会立刻缩小一点，这就是你刚刚做到的事。",
+      "validationMessage": "很好，不需要冲太快，只要顺着这股势能再迈一小步。",
+      "microAction": "只完成这件事最外层的收纳或整理步骤。",
+      "createdAt": "2026-04-28T16:21:32.391Z"
+    },
+    {
+      "id": "d28527e2-9ae1-4d14-9429-55dd4c7bfbd7",
+      "sessionId": "8c2cb9da-b920-4471-acca-8af8a2c57233",
+      "stepType": "did_it",
+      "assistantState": "proud",
+      "resistanceReason": "一旦真的动起来，阻力通常会立刻缩小一点，这就是你刚刚做到的事。",
+      "validationMessage": "很好，不需要冲太快，只要顺着这股势能再迈一小步。",
+      "microAction": "把刚才的准备动作延长 3 分钟，只专注身体进入节奏。",
+      "createdAt": "2026-04-28T16:21:35.458Z"
+    },
+    {
+      "id": "9ac4743a-d12f-45d6-9a36-6f0ab4cd3c7c",
+      "sessionId": "8c2cb9da-b920-4471-acca-8af8a2c57233",
+      "stepType": "did_it",
+      "assistantState": "proud",
+      "resistanceReason": "一旦真的动起来，阻力通常会立刻缩小一点，这就是你刚刚做到的事。",
+      "validationMessage": "很好，不需要冲太快，只要顺着这股势能再迈一小步。",
+      "microAction": "只完成这件事最外层的收纳或整理步骤。",
+      "createdAt": "2026-04-28T16:21:40.871Z"
+    },
+    {
+      "id": "707f1ca5-2afa-4294-9ccc-e0eb5a6706be",
+      "sessionId": "8c2cb9da-b920-4471-acca-8af8a2c57233",
+      "stepType": "did_it",
+      "assistantState": "proud",
+      "resistanceReason": "一旦真的动起来，阻力通常会立刻缩小一点，这就是你刚刚做到的事。",
+      "validationMessage": "很好，不需要冲太快，只要顺着这股势能再迈一小步。",
+      "microAction": "把刚才的准备动作延长 3 分钟，只专注身体进入节奏。",
+      "createdAt": "2026-04-28T16:21:45.967Z"
+    },
+    {
+      "id": "722f8772-65ca-487e-a9a6-2acb87e983b0",
+      "sessionId": "a865ba91-6352-4936-81c3-2e2590033d8f",
+      "stepType": "checkin",
+      "assistantState": "stuck",
+      "resistanceReason": "这更像启动阻力：你知道任务存在，但入口太重，所以身体先把你停住了。",
+      "validationMessage": "卡住不代表你不行，只代表起点对现在的你来说还有点大。",
+      "microAction": "只打开资料页，写下一句你今天最想搞懂的问题。",
+      "createdAt": "2026-04-28T17:09:30.002Z"
+    },
+    {
+      "id": "f629944b-8088-42a4-8b3a-05021831c1e6",
+      "sessionId": "a865ba91-6352-4936-81c3-2e2590033d8f",
+      "stepType": "still_hard",
+      "assistantState": "low",
+      "resistanceReason": "现在还难，说明这一步对当前状态来说依然偏重，不代表你失败了。",
+      "validationMessage": "我们再把门槛放低一点，先保护启动感，不和自己硬碰硬。",
+      "microAction": "先只打开资料，不要求阅读，只让页面出现在眼前。",
+      "createdAt": "2026-04-28T17:10:00.825Z"
+    },
+    {
+      "id": "a4ad929c-e6d4-43bb-b2f1-70e5175878be",
+      "sessionId": "a865ba91-6352-4936-81c3-2e2590033d8f",
+      "stepType": "still_hard",
+      "assistantState": "low",
+      "resistanceReason": "现在还难，说明这一步对当前状态来说依然偏重，不代表你失败了。",
+      "validationMessage": "我们再把门槛放低一点，先保护启动感，不和自己硬碰硬。",
+      "microAction": "如果还是卡住，就先只做这一步：先只打开资料，不要求阅读，只让页面出现在眼前。",
+      "createdAt": "2026-04-28T17:10:04.982Z"
+    },
+    {
+      "id": "4affc64d-e4e5-4865-8f65-5b61fdc13b0e",
+      "sessionId": "a865ba91-6352-4936-81c3-2e2590033d8f",
+      "stepType": "still_hard",
+      "assistantState": "low",
+      "resistanceReason": "现在还难，说明这一步对当前状态来说依然偏重，不代表你失败了。",
+      "validationMessage": "我们再把门槛放低一点，先保护启动感，不和自己硬碰硬。",
+      "microAction": "先只打开资料，不要求阅读，只让页面出现在眼前。",
+      "createdAt": "2026-04-28T17:10:09.924Z"
+    },
+    {
+      "id": "4318816b-dbf2-4eef-acff-51a9be544f6b",
+      "sessionId": "a865ba91-6352-4936-81c3-2e2590033d8f",
+      "stepType": "did_it",
+      "assistantState": "stuck",
+      "resistanceReason": "一旦真的动起来，阻力通常会立刻缩小一点，这就是你刚刚做到的事。",
+      "validationMessage": "很好，不需要冲太快，只要顺着这股势能再迈一小步。",
+      "microAction": "把刚才那句问题补成三句话，再写下你暂时不懂的点。",
+      "createdAt": "2026-04-28T17:10:13.343Z"
+    },
+    {
+      "id": "11d48459-9dd6-4721-a075-6b65f0b4694d",
+      "sessionId": "a865ba91-6352-4936-81c3-2e2590033d8f",
+      "stepType": "did_it",
+      "assistantState": "calm",
+      "resistanceReason": "一旦真的动起来，阻力通常会立刻缩小一点，这就是你刚刚做到的事。",
+      "validationMessage": "很好，不需要冲太快，只要顺着这股势能再迈一小步。",
+      "microAction": "只看一个小节，圈出一个你终于看懂的概念。",
+      "createdAt": "2026-04-28T17:10:16.722Z"
+    },
+    {
+      "id": "bbff57e3-9284-4481-ab6f-df79202e0f0b",
+      "sessionId": "a865ba91-6352-4936-81c3-2e2590033d8f",
+      "stepType": "did_it",
+      "assistantState": "warming",
+      "resistanceReason": "一旦真的动起来，阻力通常会立刻缩小一点，这就是你刚刚做到的事。",
+      "validationMessage": "很好，不需要冲太快，只要顺着这股势能再迈一小步。",
+      "microAction": "把刚才那句问题补成三句话，再写下你暂时不懂的点。",
+      "createdAt": "2026-04-28T17:10:18.337Z"
+    },
+    {
+      "id": "34a0a8a8-67c9-4ccb-b875-c8b6518ad17b",
+      "sessionId": "a865ba91-6352-4936-81c3-2e2590033d8f",
+      "stepType": "did_it",
+      "assistantState": "proud",
+      "resistanceReason": "一旦真的动起来，阻力通常会立刻缩小一点，这就是你刚刚做到的事。",
+      "validationMessage": "很好，不需要冲太快，只要顺着这股势能再迈一小步。",
+      "microAction": "只看一个小节，圈出一个你终于看懂的概念。",
+      "createdAt": "2026-04-28T17:10:25.967Z"
+    }
+  ]
+}

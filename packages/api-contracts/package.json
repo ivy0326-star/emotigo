@@ -1,0 +1,15 @@
+{
+  "name": "@emotion-friend/api-contracts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc --project tsconfig.json"
+  },
+  "dependencies": {
+    "zod": "^3.24.1",
+    "@emotion-friend/shared-types": "*"
+  }
+}

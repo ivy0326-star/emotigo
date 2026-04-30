@@ -1,0 +1,5 @@
+npm error Missing script: "dev"
+npm error
+npm error To see a list of scripts, run:
+npm error   npm run
+npm error A complete log of this run can be found in: C:\Users\17088\AppData\Local\npm-cache\_logs\2026-04-30T01_03_39_195Z-debug-0.log

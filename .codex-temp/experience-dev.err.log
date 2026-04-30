@@ -1,0 +1,12 @@
+npm warn "0.0.0.0" is being parsed as a normal command line argument.
+npm warn "3000" is being parsed as a normal command line argument.
+npm warn Unknown cli config "--hostname". This will stop working in the next major version of npm.
+npm warn Unknown cli config "--port". This will stop working in the next major version of npm.
+Invalid project directory provided, no such directory: D:\emotion-friend\apps\web\0.0.0.0
+npm error Lifecycle script `dev` failed with error:
+npm error code 1
+npm error path D:\emotion-friend\apps\web
+npm error workspace @emotion-friend/web@0.1.0
+npm error location D:\emotion-friend\apps\web
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c next dev 0.0.0.0 3000

@@ -1,0 +1,16 @@
+{
+  "name": "emotion-friend",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev -w @emotion-friend/web",
+    "dev:api": "npm run dev -w @emotion-friend/api",
+    "preview:web": "powershell -ExecutionPolicy Bypass -File ./scripts/preview-web.ps1",
+    "build": "npm run build -w @emotion-friend/shared-types && npm run build -w @emotion-friend/api-contracts && npm run build -w @emotion-friend/ui-tokens && npm run build -w @emotion-friend/api && npm run build -w @emotion-friend/web",
+    "typecheck": "npm run typecheck -w @emotion-friend/api && npm run typecheck -w @emotion-friend/web",
+    "lint": "npm run lint -w @emotion-friend/web"
+  }
+}

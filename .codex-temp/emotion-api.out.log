@@ -1,8 +1,0 @@
-
-> dev:api
-> npm run dev -w @emotion-friend/api
-
-
-> @emotion-friend/api@0.1.0 dev
-> tsx watch src/index.ts
-

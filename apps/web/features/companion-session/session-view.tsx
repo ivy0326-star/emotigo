@@ -115,21 +115,11 @@ function getInitialStep(detail: SessionDetail): SessionStep {
   return detail.steps.find((step) => step.stepType === "checkin") ?? detail.steps[0];
 }
 
-function wait(ms: number) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
 function getLatestStep(detail: SessionDetail): SessionStep {
   return detail.steps[detail.steps.length - 1];
 }
 
-export function SessionHero({
-  detail,
-  submitting = false
-}: {
-  detail: SessionDetail;
-  submitting?: boolean;
-}) {
+export function SessionHero({ detail }: { detail: SessionDetail }) {
   const initialStep = getInitialStep(detail);
   const frozenGuidance = getAppleGuidance(detail.session.contextTag, initialStep.assistantState);
 
@@ -137,7 +127,7 @@ export function SessionHero({
     <div className="session-hero panel soft-panel">
       <AppleCompanion
         mood={initialStep.assistantState}
-        companionState={submitting ? "waiting" : "progressing"}
+        companionState="progressing"
         label="Apple companion"
       />
       <div className="session-headline">
@@ -226,10 +216,10 @@ export function SessionContentPanels({
                 ) : null}
                 <div className="action-row">
                   <button className="primary-button" disabled={submitting} onClick={() => onRespond?.("did_it")}>
-                    {submitting ? "An apple is understanding you..." : "I did it"}
+                    I did it
                   </button>
                   <button className="secondary-button" disabled={submitting} onClick={() => onRespond?.("still_hard")}>
-                    {submitting ? "An apple is understanding you..." : "It is still hard"}
+                    It is still hard
                   </button>
                 </div>
               </>
@@ -327,17 +317,14 @@ export function SessionView({ sessionId }: { sessionId: string }) {
     const anonymousId = ensureVisitorId();
     const latestStep = getLatestStep(localDetail);
 
-    await Promise.all([
-      respondToSession(sessionId, {
-        anonymousId,
-        responseType,
-        contextTag: localDetail.session.contextTag,
-        currentMoodState: localDetail.session.currentMoodState,
-        lastMicroAction: latestStep.microAction,
-        trailingStuckCount: getTrailingStuckStepCount(localDetail)
-      }),
-      wait(2000)
-    ]);
+    await respondToSession(sessionId, {
+      anonymousId,
+      responseType,
+      contextTag: localDetail.session.contextTag,
+      currentMoodState: localDetail.session.currentMoodState,
+      lastMicroAction: latestStep.microAction,
+      trailingStuckCount: getTrailingStuckStepCount(localDetail)
+    });
 
     const refreshed = await getSession(anonymousId, sessionId);
     setLocalDetail(refreshed);
@@ -355,7 +342,7 @@ export function SessionView({ sessionId }: { sessionId: string }) {
 
   return (
     <section className="session-layout">
-      <SessionHero detail={localDetail} submitting={submitting} />
+      <SessionHero detail={localDetail} />
       <SessionContentPanels detail={localDetail} submitting={submitting} onRespond={handleRespond} />
     </section>
   );

@@ -135,7 +135,7 @@ export default function HomePage() {
         <aside id="hero-entry" className="hero-form-shell">
           <div className="hero-form-head">
             <span className="eyebrow">Start here</span>
-            <h2>Choose a scene, fill in one line, choose your stage.</h2>
+            <h2>Pick a scene, fill in one line, choose your stage.</h2>
             <p className="hero-form-meta">Your scene</p>
           </div>
 

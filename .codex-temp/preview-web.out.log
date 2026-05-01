@@ -12,7 +12,7 @@ Building @emotion-friend/web...
    ▲ Next.js 15.5.15
 
    Creating an optimized production build ...
- ✓ Compiled successfully in 4.1s
+ ✓ Compiled successfully in 4.5s
    Linting and checking validity of types ...
    Collecting page data ...
    Generating static pages (0/15) ...
@@ -24,22 +24,23 @@ Building @emotion-friend/web...
    Collecting build traces ...
 
 Route (app)                                 Size  First Load JS
-┌ ○ /                                    2.92 kB         112 kB
+┌ ○ /                                    2.26 kB         113 kB
 ├ ○ /_not-found                            987 B         103 kB
-├ ○ /about                               4.76 kB         110 kB
-├ ƒ /api/check-in                          147 B         102 kB
-├ ƒ /api/history                           147 B         102 kB
-├ ƒ /api/sessions/[id]                     147 B         102 kB
-├ ƒ /api/sessions/[id]/respond             147 B         102 kB
-├ ○ /experience                            174 B         112 kB
-├ ○ /history                               147 B         102 kB
-├ ○ /how-it-works                          147 B         102 kB
-├ ○ /me                                  3.96 kB         110 kB
-├ ○ /principles                            147 B         102 kB
-├ ○ /product                               147 B         102 kB
-├ ○ /scenarios                             147 B         102 kB
-├ ƒ /session/[id]                         3.3 kB         109 kB
-└ ○ /use-cases                             147 B         102 kB
+├ ○ /about                               4.75 kB         110 kB
+├ ƒ /api/check-in                          150 B         102 kB
+├ ƒ /api/history                           150 B         102 kB
+├ ƒ /api/sessions/[id]                     150 B         102 kB
+├ ƒ /api/sessions/[id]/respond             150 B         102 kB
+├ ○ /experience                            127 B         117 kB
+├ ƒ /experience/[id]                       126 B         117 kB
+├ ○ /history                               150 B         102 kB
+├ ○ /how-it-works                          150 B         102 kB
+├ ○ /me                                  3.21 kB         109 kB
+├ ○ /principles                            150 B         102 kB
+├ ○ /product                               150 B         102 kB
+├ ○ /scenarios                             150 B         102 kB
+├ ƒ /session/[id]                          150 B         102 kB
+└ ○ /use-cases                             150 B         102 kB
 + First Load JS shared by all             102 kB
   ├ chunks/18-2d765459f0cd2fba.js          46 kB
   ├ chunks/87c73c54-24122e7b92478d00.js  54.2 kB
@@ -50,4 +51,4 @@ Route (app)                                 Size  First Load JS
 ƒ  (Dynamic)  server-rendered on demand
 
 Starting @emotion-friend/web on port 3000...
-Preview ready on http://localhost:3000 (PID 7724)
+Preview ready on http://localhost:3000 (PID 22964)

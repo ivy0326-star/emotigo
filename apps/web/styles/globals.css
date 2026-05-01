@@ -1430,6 +1430,11 @@ input[type="range"] {
   min-width: 220px;
 }
 
+.action-panel-compact .action-row .primary-button:disabled,
+.action-panel-compact .action-row .secondary-button:disabled {
+  opacity: 1;
+}
+
 .trace-panel-wide {
   width: 100%;
 }
@@ -1997,7 +2002,7 @@ input[type="range"] {
 .state-chart-card {
   display: grid;
   gap: 18px;
-  padding: 28px 24px;
+  padding: 24px 24px 20px;
   border-radius: 30px;
   border: 1px solid rgba(104, 72, 66, 0.1);
   box-shadow: var(--shadow);
@@ -2012,117 +2017,106 @@ input[type="range"] {
 }
 
 .state-chart-shell {
-  grid-template-columns: 42px minmax(0, 1fr);
-  align-items: stretch;
-  gap: 14px;
-}
-
-.state-chart-axis {
   display: grid;
-  grid-template-rows: repeat(4, 1fr);
-  align-items: end;
-  justify-items: end;
-  padding: 4px 0 84px;
-  color: var(--muted);
-  font-size: 0.86rem;
-  line-height: 1;
-  font-variant-numeric: tabular-nums lining-nums;
-  font-feature-settings: "tnum" 1, "lnum" 1;
+  gap: 10px;
 }
 
 .state-chart-plot {
   position: relative;
-  display: grid;
-  align-items: end;
-  min-height: 360px;
-  padding: 8px 0 0 18px;
-  border-left: 1px solid rgba(104, 72, 66, 0.16);
-  border-bottom: 1px solid rgba(104, 72, 66, 0.16);
+  min-height: 320px;
+  overflow: visible;
 }
 
-.state-chart-gridlines {
-  position: absolute;
-  inset: 0 0 84px 18px;
-  display: grid;
-  grid-template-rows: repeat(4, 1fr);
-  pointer-events: none;
-}
-
-.state-chart-gridlines span {
-  border-top: 1px solid rgba(104, 72, 66, 0.08);
-}
-
-.state-chart-bars {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: end;
-  gap: 18px;
-  min-height: 100%;
-  position: relative;
-  z-index: 1;
-}
-
-.state-chart-column {
-  gap: 12px;
-  align-items: center;
-  align-content: end;
-  justify-items: center;
-  min-height: 100%;
-}
-
-.state-chart-bar-rail {
-  display: flex;
-  align-items: end;
-  justify-content: center;
+.state-chart-svg {
+  display: block;
   width: 100%;
-  min-height: 220px;
+  height: 100%;
+  min-height: inherit;
+  overflow: visible;
 }
 
-.state-chart-fill {
-  width: min(100%, 42px);
-  min-height: 16px;
-  border-radius: 14px 14px 8px 8px;
-  box-shadow: inset 0 -8px 10px rgba(85, 39, 31, 0.08);
+.state-chart-axis-line,
+.state-chart-gridline-svg {
+  stroke: rgba(104, 72, 66, 0.14);
+  stroke-width: 1;
 }
 
-.state-chart-card-proud .state-chart-fill {
-  background: linear-gradient(180deg, #eca268, #c95442);
-}
-
-.state-chart-card-stuck .state-chart-fill {
-  background: linear-gradient(180deg, #8fa7b1, #6f868f);
-}
-
-.state-chart-value {
-  color: var(--text);
-  font-size: 0.98rem;
+.state-chart-cap-svg {
+  fill: var(--muted);
+  font-size: 13px;
   line-height: 1;
   font-variant-numeric: tabular-nums lining-nums;
   font-feature-settings: "tnum" 1, "lnum" 1;
 }
 
-.state-chart-labels {
-  justify-items: center;
-  text-align: center;
-  gap: 8px;
+.state-chart-polyline {
+  fill: none;
+  stroke: rgba(28, 24, 22, 0.96);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.state-chart-moods {
-  grid-auto-flow: row;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
+.state-chart-svg-value {
+  color: var(--text);
+  fill: var(--text);
+  font-size: 13px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  text-anchor: middle;
 }
 
-.state-chart-moods .mood-badge {
-  font-size: 0.74rem;
+.state-chart-dot {
+  stroke: rgba(255, 249, 244, 0.92);
+  stroke-width: 3;
 }
 
-.state-chart-arrow {
+.state-chart-dot-proud {
+  fill: #db7652;
+}
+
+.state-chart-dot-stuck {
+  fill: #7094ab;
+}
+
+.state-chart-label-row {
+  position: relative;
+  height: 40px;
+}
+
+.state-chart-initial-label {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
   color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.state-chart-x-label {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.state-chart-x-label span {
+  display: inline-flex;
+  justify-content: center;
+  min-width: 4.4rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .state-cta-panel {
-  gap: 22px;
+  gap: 18px;
+  padding: 24px;
 }
 
 .state-cta-panel .eyebrow {
@@ -2130,15 +2124,15 @@ input[type="range"] {
 }
 
 .state-cta-content {
-  grid-template-columns: minmax(0, 1.25fr) auto;
-  align-items: center;
-  gap: 24px 28px;
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 18px;
 }
 
 .state-cta-copy h2 {
   margin: 0;
-  font-size: clamp(1.55rem, 2.5vw, 2rem);
-  line-height: 1.18;
+  font-size: 18px;
+  line-height: 1.4;
   max-width: none;
 }
 
@@ -2148,13 +2142,13 @@ input[type="range"] {
 }
 
 .state-cta-actions {
-  align-self: center;
+  align-self: start;
   justify-self: stretch;
   justify-content: center;
 }
 
 .state-cta-actions .primary-link-button {
-  min-width: 280px;
+  min-width: 240px;
 }
 
 @keyframes floaty {
@@ -2322,18 +2316,13 @@ input[type="range"] {
   }
 
   .state-honor-switch,
-  .state-scene-counts,
-  .state-chart-moods {
+  .state-scene-counts {
     grid-auto-flow: row;
   }
 
-  .state-chart-shell {
-    grid-template-columns: 40px minmax(0, 1fr);
-  }
-
   .state-cta-content {
-    grid-template-columns: minmax(0, 1.1fr) auto;
-    align-items: end;
+    grid-template-columns: 1fr;
+    align-items: start;
   }
 }
 
@@ -2443,14 +2432,14 @@ input[type="range"] {
     padding: 18px;
   }
 
-  .state-showcase-copy,
-  .state-medal-card,
-  .state-honor-panel,
-  .state-scene-card,
-  .state-chart-card {
-    padding: 22px;
-    border-radius: 24px;
-  }
+    .state-showcase-copy,
+    .state-medal-card,
+    .state-honor-panel,
+    .state-scene-card,
+    .state-chart-card {
+      padding: 20px 18px 18px;
+      border-radius: 24px;
+    }
 
   .state-medal-shell {
     min-height: 340px;
@@ -2481,37 +2470,27 @@ input[type="range"] {
     height: 220px;
   }
 
-  .state-chart-shell {
-    grid-template-columns: 32px minmax(0, 1fr);
-    gap: 10px;
-  }
+    .state-chart-plot {
+      min-height: 292px;
+    }
 
-  .state-chart-axis {
-    padding-bottom: 70px;
-    font-size: 0.8rem;
-  }
+    .state-chart-label-row {
+      height: 40px;
+    }
 
-  .state-chart-plot {
-    min-height: 300px;
-    padding-left: 12px;
-  }
+    .state-chart-initial-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.05em;
+    }
 
-  .state-chart-gridlines {
-    inset: 0 0 70px 12px;
-  }
+    .state-chart-x-label span {
+      min-width: 2.8rem;
+      font-size: 0.62rem;
+      letter-spacing: 0.05em;
+    }
 
-  .state-chart-bars {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-    min-height: 100%;
-  }
-
-  .state-chart-bar-rail {
-    min-height: 180px;
-  }
-
-  .state-chart-fill {
-    width: min(100%, 28px);
+  .state-chart-mood-slot .mood-badge {
+    font-size: 0.68rem;
   }
 
   .state-scene-row-head {
@@ -2524,7 +2503,7 @@ input[type="range"] {
   }
 
   .state-cta-actions {
-    justify-self: center;
+    justify-self: stretch;
   }
 
   .state-cta-actions .primary-link-button {

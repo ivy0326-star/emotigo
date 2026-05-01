@@ -36,6 +36,14 @@
       "namedRegex": "^/api/sessions/(?<nxtPid>[^/]+?)/respond(?:/)?$"
     },
     {
+      "page": "/experience/[id]",
+      "regex": "^/experience/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/experience/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
       "page": "/session/[id]",
       "regex": "^/session/([^/]+?)(?:/)?$",
       "routeKeys": {

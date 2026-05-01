@@ -1,18 +1,19 @@
 {
   "/_not-found/page": "/_not-found",
-  "/api/sessions/[id]/respond/route": "/api/sessions/[id]/respond",
-  "/api/history/route": "/api/history",
   "/api/check-in/route": "/api/check-in",
+  "/api/history/route": "/api/history",
   "/api/sessions/[id]/route": "/api/sessions/[id]",
+  "/api/sessions/[id]/respond/route": "/api/sessions/[id]/respond",
   "/about/page": "/about",
-  "/experience/page": "/experience",
-  "/me/page": "/me",
-  "/principles/page": "/principles",
-  "/page": "/",
-  "/scenarios/page": "/scenarios",
   "/how-it-works/page": "/how-it-works",
   "/history/page": "/history",
-  "/use-cases/page": "/use-cases",
+  "/me/page": "/me",
+  "/principles/page": "/principles",
   "/session/[id]/page": "/session/[id]",
-  "/product/page": "/product"
+  "/use-cases/page": "/use-cases",
+  "/product/page": "/product",
+  "/scenarios/page": "/scenarios",
+  "/experience/[id]/page": "/experience/[id]",
+  "/page": "/",
+  "/experience/page": "/experience"
 }

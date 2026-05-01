@@ -64,7 +64,7 @@ function ExperienceEntryMode() {
       <div className="panel soft-panel experience-entry-hero">
         <div className="experience-entry-header">
           <span className="eyebrow">Start here</span>
-          <h1>Choose a scene, fill in one line, choose your stage.</h1>
+          <h1>Pick a scene, fill in one line, choose your stage.</h1>
         </div>
 
         <div className="experience-entry-card">
@@ -131,7 +131,7 @@ function ExperienceResultMode({ sessionId }: { sessionId: string }) {
 
   return (
     <section className="session-layout">
-      <SessionHero detail={localDetail} submitting={submitting} />
+      <SessionHero detail={localDetail} />
       <SessionContentPanels
         detail={localDetail}
         submitting={submitting}

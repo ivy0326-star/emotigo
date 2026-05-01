@@ -35,6 +35,12 @@ interface ChartDatum {
   to: CompanionMoodState;
 }
 
+interface ChartPoint extends ChartDatum {
+  x: number;
+  y: number;
+  xPercent: number;
+}
+
 const showcaseTotals = {
   didIt: 48,
   stillHard: 19,
@@ -252,50 +258,89 @@ function ChartCard({
   data: ChartDatum[];
   accent: "proud" | "stuck";
 }) {
-  const maxValue = Math.max(...data.map((item) => item.value));
-  const scaleMax = Math.max(15, Math.ceil(maxValue / 5) * 5);
-  const ticks = Array.from({ length: scaleMax / 5 + 1 }, (_, index) => scaleMax - index * 5);
+  const scaleMax = 20;
+  const viewBoxWidth = 320;
+  const viewBoxHeight = 250;
+  const plotLeft = 14;
+  const plotRight = 14;
+  const plotTop = 26;
+  const plotBottom = 214;
+  const plotWidth = viewBoxWidth - plotLeft - plotRight;
+  const plotHeight = plotBottom - plotTop;
+  const pointAreaLeft = 72;
+  const pointAreaRight = viewBoxWidth - 52;
+  const pointAreaWidth = pointAreaRight - pointAreaLeft;
+  const pointStep = data.length > 1 ? pointAreaWidth / (data.length - 1) : 0;
+  const initialLabelX = 12;
+  const mapValueToY = (value: number) => plotBottom - (value / scaleMax) * plotHeight;
+  const chartPoints: ChartPoint[] = data.map((item, index) => {
+    const x = pointAreaLeft + pointStep * index;
+
+    return {
+      ...item,
+      x,
+      y: mapValueToY(item.value),
+      xPercent: (x / viewBoxWidth) * 100
+    };
+  });
+  const linePoints = chartPoints.map((point) => `${point.x},${point.y}`).join(" ");
+  const gridlineYs = [plotTop, plotTop + plotHeight / 2, plotBottom - plotHeight / 4, plotBottom];
 
   return (
     <article className={`state-chart-card state-chart-card-${accent}`}>
       <span className="eyebrow">{eyebrow}</span>
       <div className="state-chart-shell" aria-label={eyebrow}>
-        <div className="state-chart-axis-shell">
-          <div className="state-chart-axis" aria-hidden="true">
-            {ticks.map((tick) => (
-              <span key={tick}>{tick}</span>
+        <div className="state-chart-plot" role="img" aria-label={`${eyebrow} chart`}>
+          <svg
+            className="state-chart-svg"
+            viewBox={`0 0 ${viewBoxWidth} ${viewBoxHeight}`}
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <line className="state-chart-axis-line" x1={plotLeft} y1={plotTop} x2={plotLeft} y2={plotBottom} />
+            {gridlineYs.map((gridY, index) => (
+              <line
+                key={`grid-${index}`}
+                className="state-chart-gridline-svg"
+                x1={plotLeft}
+                y1={gridY}
+                x2={viewBoxWidth - plotRight}
+                y2={gridY}
+              />
             ))}
-          </div>
-          <span className="state-chart-source-label">Initial</span>
+            <text className="state-chart-cap-svg" x={plotLeft} y={plotTop - 6}>
+              {scaleMax}
+            </text>
+            <polyline className="state-chart-polyline" points={linePoints} />
+            {chartPoints.map((point) => (
+              <g key={point.transition}>
+                <text className="state-chart-svg-value" x={point.x} y={point.y - 12}>
+                  {point.value}
+                </text>
+                <circle
+                  className={`state-chart-dot state-chart-dot-${accent}`}
+                  cx={point.x}
+                  cy={point.y}
+                  r="4.5"
+                />
+              </g>
+            ))}
+          </svg>
         </div>
-        <div className="state-chart-main">
-          <div className="state-chart-plot">
-            <div className="state-chart-gridlines" aria-hidden="true">
-              {ticks.map((tick) => (
-                <span key={tick} />
-              ))}
+
+        <div className="state-chart-label-row">
+          <span className="state-chart-initial-label" style={{ left: `${(initialLabelX / viewBoxWidth) * 100}%` }}>
+            Initial
+          </span>
+          {data.map((item) => (
+            <div
+              key={`${item.transition}-label`}
+              className="state-chart-x-label"
+              style={{ left: `${chartPoints.find((point) => point.transition === item.transition)?.xPercent ?? 0}%` }}
+            >
+              <span>{item.from.toUpperCase()}</span>
             </div>
-            <div className="state-chart-bars">
-              {data.map((item) => (
-                <div className="state-chart-column" key={item.transition}>
-                  <div className="state-chart-bar-stack">
-                    <span className="state-chart-value">{item.value}</span>
-                    <div className="state-chart-bar-rail">
-                      <div
-                        className="state-chart-fill"
-                        style={{ height: `${(item.value / scaleMax) * 100}%` }}
-                      />
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="state-chart-sources">
-            {data.map((item) => (
-              <MoodBadge key={`${item.transition}-from`} mood={item.from} />
-            ))}
-          </div>
+          ))}
         </div>
       </div>
     </article>

@@ -284,8 +284,6 @@ function ChartCard({
     };
   });
   const linePoints = chartPoints.map((point) => `${point.x},${point.y}`).join(" ");
-  const gridlineYs = [plotTop, plotTop + plotHeight / 2, plotBottom - plotHeight / 4, plotBottom];
-
   return (
     <article className={`state-chart-card state-chart-card-${accent}`}>
       <span className="eyebrow">{eyebrow}</span>
@@ -298,16 +296,13 @@ function ChartCard({
             aria-hidden="true"
           >
             <line className="state-chart-axis-line" x1={plotLeft} y1={plotTop} x2={plotLeft} y2={plotBottom} />
-            {gridlineYs.map((gridY, index) => (
-              <line
-                key={`grid-${index}`}
-                className="state-chart-gridline-svg"
-                x1={plotLeft}
-                y1={gridY}
-                x2={viewBoxWidth - plotRight}
-                y2={gridY}
-              />
-            ))}
+            <line
+              className="state-chart-gridline-svg"
+              x1={plotLeft}
+              y1={plotBottom}
+              x2={viewBoxWidth - plotRight}
+              y2={plotBottom}
+            />
             <text className="state-chart-cap-svg" x={plotLeft} y={plotTop - 6}>
               {scaleMax}
             </text>

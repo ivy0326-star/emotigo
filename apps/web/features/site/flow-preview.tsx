@@ -1,17 +1,16 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { MoodBadge } from "@/components/emotion/mood-badge";
 import { AppleCompanion } from "@/features/companion-avatar/apple-companion";
 import {
-  buildExperienceHref,
   flowSteps,
   moodSpotlights
 } from "@/lib/content/site-content";
 
 export function FlowPreview() {
-  const [activeStepId, setActiveStepId] = useState(flowSteps[0].id);
+  const baselineStep = flowSteps[0];
+  const [activeStepId, setActiveStepId] = useState(flowSteps[1]?.id ?? flowSteps[0].id);
   const [activeMood, setActiveMood] = useState(moodSpotlights[0].mood);
   const activeStep = flowSteps.find((step) => step.id === activeStepId) ?? flowSteps[0];
   const activeMoodStory =
@@ -19,49 +18,58 @@ export function FlowPreview() {
 
   return (
     <div className="flow-preview-layout">
-      <section className="panel">
+      <section className="panel flow-preview-panel">
         <div className="section-copy">
           <span className="eyebrow">Loop preview</span>
-          <h2>How one honest line becomes a complete return loop</h2>
+          <h2>How one honest line becomes a usable next move</h2>
           <p className="muted">
-            This page does not replace the actual experience. It shows how a real line gets read,
-            translated, softened, and carried into a summary the user can come back to.
+            This is the core mechanism in compact form: the product reads the doorway, lowers it, and remembers what helped.
           </p>
         </div>
 
-        <div className="step-pill-row" role="tablist" aria-label="Loop steps">
+        <div className="flow-step-list" role="tablist" aria-label="Loop steps">
           {flowSteps.map((step, index) => (
             <button
               key={step.id}
               type="button"
               role="tab"
               aria-selected={step.id === activeStep.id}
-              className={step.id === activeStep.id ? "pill active-pill" : "pill"}
+              className={step.id === activeStep.id ? "flow-step-pill flow-step-pill-active" : "flow-step-pill"}
               onClick={() => setActiveStepId(step.id)}
             >
-              {index + 1}. {step.title}
+              <span className="flow-step-pill-number">{index + 1}.</span>
+              <span className="flow-step-pill-title">{step.title}</span>
             </button>
           ))}
         </div>
 
-        <article className="flow-step-card">
-          <span className="eyebrow">{activeStep.eyebrow}</span>
-          <h3>{activeStep.title}</h3>
-          <p>{activeStep.detail}</p>
-          <p className="muted">{activeStep.outcome}</p>
-        </article>
+        <div className="flow-step-card-stack">
+          <article className="flow-step-card flow-step-card-active">
+            <span className="eyebrow">{activeStep.eyebrow}</span>
+            <h3>{activeStep.title}</h3>
+            <p>{activeStep.detail}</p>
+            <p className="muted">{activeStep.outcome}</p>
+          </article>
+
+          <article className="flow-step-card flow-step-card-fixed">
+            <span className="eyebrow">{baselineStep.eyebrow}</span>
+            <h3>{baselineStep.title}</h3>
+            <p>{baselineStep.detail}</p>
+            <p className="muted">{baselineStep.outcome}</p>
+          </article>
+        </div>
       </section>
 
       <section className="panel soft-panel">
         <div className="section-copy">
           <span className="eyebrow">Apple states</span>
-          <h2>The five mood states are part of the judgment system</h2>
+          <h2>The five mood states tell the system what kind of entrance is needed.</h2>
           <p className="muted">
-            They are not decorative avatars. They tell the user what kind of doorway the product believes is needed right now.
+            The apple is not decoration. It shows whether the moment needs softening, protection, or light continuation.
           </p>
         </div>
 
-        <div className="state-pill-row" role="tablist" aria-label="Mood states">
+        <div className="state-pill-row mood-state-grid" role="tablist" aria-label="Mood states">
           {moodSpotlights.map((story) => (
             <button
               key={story.mood}
@@ -76,30 +84,31 @@ export function FlowPreview() {
           ))}
         </div>
 
-        <div className="mood-system-grid">
-          <div className="state-visual-card compact-visual-card">
+        <div className="mood-system-grid apple-state-layout">
+          <div className="state-visual-card compact-visual-card apple-state-visual-card">
             <AppleCompanion mood={activeMoodStory.mood} label={activeMoodStory.resistanceTitle} />
             <MoodBadge mood={activeMoodStory.mood} />
           </div>
           <article className="spotlight-copy-card">
-            <h3>{activeMoodStory.title}</h3>
-            <p className="quote-line">"{activeMoodStory.userLine}"</p>
-            <p>{activeMoodStory.systemRead}</p>
-            <p className="muted">{activeMoodStory.validation}</p>
+            <div className="spotlight-copy-group">
+              <span className="mini-label">Your state</span>
+              <h3>{activeMoodStory.title}</h3>
+            </div>
+
+            <div className="spotlight-copy-group">
+              <span className="mini-label">Your honest line</span>
+              <p className="quote-line">"{activeMoodStory.userLine}"</p>
+            </div>
+
+            <div className="spotlight-copy-group">
+              <span className="mini-label">Apple reads your state</span>
+              <p>{activeMoodStory.systemRead}</p>
+            </div>
+
             <div className="flow-cta-row">
-              <span className="mini-label">Likely first move</span>
+              <span className="mini-label">Apple offers</span>
               <p>{activeMoodStory.microAction}</p>
             </div>
-            <Link
-              href={buildExperienceHref({
-                message: activeMoodStory.userLine,
-                contextTag: activeMoodStory.contextTag,
-                frictionLevel: activeMoodStory.frictionLevel
-              })}
-              className="ghost-link"
-            >
-              Try this state in the full experience
-            </Link>
           </article>
         </div>
       </section>
